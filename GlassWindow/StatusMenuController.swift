@@ -25,9 +25,12 @@ final class StatusMenuController: NSObject {
     private func setupStatusItem() {
         if let button = statusItem.button {
             if let image = NSImage(systemSymbolName: "cloud.rain.fill", accessibilityDescription: "Glass Window Rain") {
+                image.isTemplate = true // Single monochromatic macOS menu bar icon
                 button.image = image
+                button.title = ""
+            } else {
+                button.title = "🌧️"
             }
-            button.title = " 🌧️"
             button.toolTip = "Glass Window - Interactive Rain Screensaver (Cmd+Opt+R)"
         }
     }
