@@ -61,6 +61,10 @@ final class RainContainerView: NSView {
         physicsEngine.windSpeed = windSpeed
     }
     
+    func setMoodTint(_ moodTint: MoodTint) {
+        fogWipeView.moodTint = moodTint
+    }
+    
     var audioEngine: RainAudioEngine?
     var isThunderstormEnabled: Bool = false
     private var nextThunderTime: Date = Date().addingTimeInterval(5.0)

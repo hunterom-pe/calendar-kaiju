@@ -8,6 +8,7 @@ final class StatusMenuController: NSObject {
     private var toggleMenuItem: NSMenuItem!
     private var densityMenuItems: [RainDensity: NSMenuItem] = [:]
     private var windMenuItems: [WindSpeed: NSMenuItem] = [:]
+    private var moodMenuItems: [MoodTint: NSMenuItem] = [:]
     private var volumeMenuItems: [Float: NSMenuItem] = [:]
     
     init(overlayWindowManager: OverlayWindowManager, audioEngine: RainAudioEngine) {
@@ -87,6 +88,22 @@ final class StatusMenuController: NSObject {
         windSubmenuItem.submenu = windMenu
         menu.addItem(windSubmenuItem)
         
+        // Mood Tint Submenu
+        let moodMenu = NSMenu()
+        for mood in MoodTint.allCases {
+            let item = NSMenuItem(title: mood.displayName, action: #selector(selectMood(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = mood
+            if mood == overlayWindowManager.moodTint {
+                item.state = .on
+            }
+            moodMenuItems[mood] = item
+            moodMenu.addItem(item)
+        }
+        let moodSubmenuItem = NSMenuItem(title: "Atmospheric Mood Tint", action: nil, keyEquivalent: "")
+        moodSubmenuItem.submenu = moodMenu
+        menu.addItem(moodSubmenuItem)
+        
         // Audio Volume Submenu
         let volumeMenu = NSMenu()
         let volumes: [(String, Float)] = [("Mute", 0.0), ("25%", 0.25), ("50%", 0.50), ("75%", 0.75), ("100%", 1.0)]
@@ -137,6 +154,14 @@ final class StatusMenuController: NSObject {
         overlayWindowManager.setWindSpeed(wind)
         for (w, item) in windMenuItems {
             item.state = (w == wind) ? .on : .off
+        }
+    }
+    
+    @objc private func selectMood(_ sender: NSMenuItem) {
+        guard let mood = sender.representedObject as? MoodTint else { return }
+        overlayWindowManager.setMoodTint(mood)
+        for (m, item) in moodMenuItems {
+            item.state = (m == mood) ? .on : .off
         }
     }
     

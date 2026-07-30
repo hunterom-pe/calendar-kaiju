@@ -39,6 +39,7 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
         container.audioEngine = audioEngine
         container.isThunderstormEnabled = isThunderstormEnabled
         container.setWindSpeed(windSpeed)
+        container.setMoodTint(moodTint)
         overlay.contentView = container
         
         overlay.alphaValue = 0.0
@@ -101,5 +102,12 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
     func setWindSpeed(_ windSpeed: WindSpeed) {
         self.windSpeed = windSpeed
         containerView?.setWindSpeed(windSpeed)
+    }
+    
+    private(set) var moodTint: MoodTint = .standard
+    
+    func setMoodTint(_ moodTint: MoodTint) {
+        self.moodTint = moodTint
+        containerView?.setMoodTint(moodTint)
     }
 }

@@ -3,6 +3,13 @@ import AppKit
 final class FogWipeView: NSView {
     private let visualEffectView: NSVisualEffectView
     private let maskLayer = CALayer()
+    private let tintOverlayLayer = CALayer()
+    
+    var moodTint: MoodTint = .standard {
+        didSet {
+            tintOverlayLayer.backgroundColor = moodTint.tintColor.cgColor
+        }
+    }
     
     private var maskWidth: Int = 0
     private var maskHeight: Int = 0
@@ -29,6 +36,9 @@ final class FogWipeView: NSView {
         visualEffectView.wantsLayer = true
         
         addSubview(visualEffectView)
+        self.layer?.addSublayer(tintOverlayLayer)
+        tintOverlayLayer.frame = frameRect
+        tintOverlayLayer.backgroundColor = moodTint.tintColor.cgColor
         
         setupMaskBitmap(size: frameRect.size)
         visualEffectView.layer?.mask = maskLayer
@@ -41,6 +51,7 @@ final class FogWipeView: NSView {
     override func setFrameSize(_ newSize: NSSize) {
         super.setFrameSize(newSize)
         visualEffectView.frame = NSRect(origin: .zero, size: newSize)
+        tintOverlayLayer.frame = NSRect(origin: .zero, size: newSize)
         setupMaskBitmap(size: newSize)
     }
     
