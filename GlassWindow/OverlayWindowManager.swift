@@ -86,6 +86,10 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
         dismissOverlay()
     }
     
+    func triggerWiperSweep() {
+        containerView?.triggerWiperSweep()
+    }
+    
     func setRainDensity(_ density: RainDensity) {
         self.rainDensity = density
         containerView?.setRainDensity(density)

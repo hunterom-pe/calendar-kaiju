@@ -61,6 +61,10 @@ final class RainContainerView: NSView {
     var isThunderstormEnabled: Bool = false
     private var nextThunderTime: Date = Date().addingTimeInterval(5.0)
     
+    func triggerWiperSweep() {
+        canvasView.triggerWiperSweep()
+    }
+    
     private func renderTick() {
         let now = Date()
         let dt = now.timeIntervalSince(lastFrameTime ?? now)
@@ -72,14 +76,17 @@ final class RainContainerView: NSView {
         // 2. Regenerate Fog Mask gradually (2-3 minutes cycle)
         fogWipeView.regenerateFog(dt: dt)
         
-        // 3. Thunderstorm random triggers
+        // 3. Update Wiper Sweep Animation
+        canvasView.updateWiperAnimation(dt: dt)
+        
+        // 4. Thunderstorm random triggers
         if isThunderstormEnabled && now >= nextThunderTime {
             nextThunderTime = now.addingTimeInterval(Double.random(in: 7.0...18.0))
             canvasView.triggerLightningFlash()
             audioEngine?.triggerThunderRumble()
         }
         
-        // 4. Render frame
+        // 5. Render frame
         canvasView.needsDisplay = true
     }
 }

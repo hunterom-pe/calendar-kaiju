@@ -9,9 +9,25 @@ final class RainCanvasView: NSView {
     private var trackingArea: NSTrackingArea?
     private var mouseMonitor: Any?
     private var lightningAlpha: CGFloat = 0.0
+    private var wiperProgress: CGFloat = -1.0 // -1 means inactive
     
     func triggerLightningFlash() {
         lightningAlpha = 0.8
+    }
+    
+    func triggerWiperSweep() {
+        wiperProgress = 0.0
+    }
+    
+    func updateWiperAnimation(dt: Double) {
+        guard wiperProgress >= 0 else { return }
+        wiperProgress += CGFloat(dt / 1.1) // 1.1 second sweep duration
+        let currentX = bounds.width * wiperProgress
+        fogWipeView?.wipeVerticalBand(x: currentX, width: 100.0)
+        physicsEngine?.wipeDroplets(at: CGPoint(x: currentX, y: bounds.height / 2), radius: bounds.height)
+        if wiperProgress >= 1.1 {
+            wiperProgress = -1.0
+        }
     }
     
     override var isFlipped: Bool { false } // AppKit bottom-left standard
@@ -169,6 +185,26 @@ final class RainCanvasView: NSView {
             ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.35).cgColor)
             ctx.setLineWidth(0.75)
             ctx.strokeEllipse(in: dropRect)
+        }
+        
+        // 3. Render Animated Wiper Blade Sweep
+        if wiperProgress >= 0 && wiperProgress <= 1.0 {
+            let currentX = bounds.width * wiperProgress
+            
+            // Wiper rubber blade line
+            ctx.setStrokeColor(NSColor(white: 0.15, alpha: 0.95).cgColor)
+            ctx.setLineWidth(14.0)
+            ctx.setLineCap(.round)
+            ctx.move(to: CGPoint(x: currentX, y: 0))
+            ctx.addLine(to: CGPoint(x: currentX + 30.0, y: bounds.height))
+            ctx.strokePath()
+            
+            // Wiper metal arm highlight
+            ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.6).cgColor)
+            ctx.setLineWidth(3.0)
+            ctx.move(to: CGPoint(x: currentX - 2.0, y: 0))
+            ctx.addLine(to: CGPoint(x: currentX + 28.0, y: bounds.height))
+            ctx.strokePath()
         }
         
         ctx.restoreGState()

@@ -89,6 +89,17 @@ final class FogWipeView: NSView {
         updateMaskLayer()
     }
     
+    func wipeVerticalBand(x: CGFloat, width: CGFloat) {
+        guard let ctx = maskContext else { return }
+        let scaledX = x / scaleFactor
+        let scaledWidth = width / scaleFactor
+        ctx.saveGState()
+        ctx.setFillColor(gray: 0.0, alpha: 1.0)
+        ctx.fill(CGRect(x: scaledX - scaledWidth / 2, y: 0, width: scaledWidth, height: CGFloat(maskHeight)))
+        ctx.restoreGState()
+        updateMaskLayer()
+    }
+    
     func regenerateFog(dt: Double) {
         guard maskWidth > 0, maskHeight > 0 else { return }
         

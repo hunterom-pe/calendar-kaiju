@@ -46,6 +46,12 @@ final class StatusMenuController: NSObject {
         toggleMenuItem.target = self
         menu.addItem(toggleMenuItem)
         
+        // Wiper Sweep Action
+        let wiperItem = NSMenuItem(title: "Sweep Glass Wiper", action: #selector(triggerWiper), keyEquivalent: "w")
+        wiperItem.keyEquivalentModifierMask = [.command, .option]
+        wiperItem.target = self
+        menu.addItem(wiperItem)
+        
         menu.addItem(NSMenuItem.separator())
         
         // Rain Density Submenu
@@ -95,6 +101,10 @@ final class StatusMenuController: NSObject {
     
     @objc private func toggleOverlay() {
         overlayWindowManager.toggleOverlay()
+    }
+    
+    @objc private func triggerWiper() {
+        overlayWindowManager.triggerWiperSweep()
     }
     
     @objc private func selectDensity(_ sender: NSMenuItem) {
