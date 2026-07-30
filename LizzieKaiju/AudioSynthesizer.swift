@@ -9,6 +9,19 @@ final class AudioSynthesizer {
     private var thudPlayer: AVAudioPlayer?
     private var roarPlayer: AVAudioPlayer?
     
+    /// User configurable audio volume (0.0 to 1.0)
+    var volumeLevel: Float {
+        get {
+            let val = UserDefaults.standard.float(forKey: "LizzieVolumeLevel")
+            return val > 0 ? val : 0.85
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "LizzieVolumeLevel")
+            roarPlayer?.volume = newValue
+            thudPlayer?.volume = newValue * 0.7
+        }
+    }
+    
     private init() {
         prepareSounds()
     }

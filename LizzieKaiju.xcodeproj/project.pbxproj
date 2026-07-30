@@ -17,10 +17,12 @@
 		A10000082C59000100000008 /* SpeechBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000082C59000100000008 /* SpeechBubbleView.swift */; };
 		A10000092C59000100000009 /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000092C59000100000009 /* OverlayWindow.swift */; };
 		A100000A2C5900010000000A /* StompOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000A2C5900010000000A /* StompOverlayView.swift */; };
+		A10000102C59000100000010 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000102C59000100000010 /* LaunchAtLoginManager.swift */; };
 		A100000B2C5900010000000B /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000B2C5900010000000B /* AppKit.framework */; };
 		A100000C2C5900010000000C /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000C2C5900010000000C /* EventKit.framework */; };
 		A100000D2C5900010000000D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000D2C5900010000000D /* Carbon.framework */; };
 		A100000E2C5900010000000E /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000E2C5900010000000E /* AVFoundation.framework */; };
+		A10000112C59000100000011 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000112C59000100000011 /* ServiceManagement.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,11 +37,13 @@
 		F10000082C59000100000008 /* SpeechBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechBubbleView.swift; sourceTree = "<group>"; };
 		F10000092C59000100000009 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
 		F100000A2C5900010000000A /* StompOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StompOverlayView.swift; sourceTree = "<group>"; };
+		F10000102C59000100000010 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		F100000F2C5900010000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F100000B2C5900010000000B /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		F100000C2C5900010000000C /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
 		F100000D2C5900010000000D /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		F100000E2C5900010000000E /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		F10000112C59000100000011 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +55,7 @@
 				A100000C2C5900010000000C /* EventKit.framework in Frameworks */,
 				A100000D2C5900010000000D /* Carbon.framework in Frameworks */,
 				A100000E2C5900010000000E /* AVFoundation.framework in Frameworks */,
+				A10000112C59000100000011 /* ServiceManagement.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +84,7 @@
 				F10000082C59000100000008 /* SpeechBubbleView.swift */,
 				F10000092C59000100000009 /* OverlayWindow.swift */,
 				F100000A2C5900010000000A /* StompOverlayView.swift */,
+				F10000102C59000100000010 /* LaunchAtLoginManager.swift */,
 				F100000F2C5900010000000F /* Info.plist */,
 			);
 			path = LizzieKaiju;
@@ -91,6 +97,7 @@
 				F100000C2C5900010000000C /* EventKit.framework */,
 				F100000D2C5900010000000D /* Carbon.framework */,
 				F100000E2C5900010000000E /* AVFoundation.framework */,
+				F10000112C59000100000011 /* ServiceManagement.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -170,6 +177,7 @@
 				A10000082C59000100000008 /* SpeechBubbleView.swift in Sources */,
 				A10000092C59000100000009 /* OverlayWindow.swift in Sources */,
 				A100000A2C5900010000000A /* StompOverlayView.swift in Sources */,
+				A10000102C59000100000010 /* LaunchAtLoginManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
