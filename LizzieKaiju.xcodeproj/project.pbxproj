@@ -18,6 +18,7 @@
 		A10000092C59000100000009 /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000092C59000100000009 /* OverlayWindow.swift */; };
 		A100000A2C5900010000000A /* StompOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000A2C5900010000000A /* StompOverlayView.swift */; };
 		A10000102C59000100000010 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000102C59000100000010 /* LaunchAtLoginManager.swift */; };
+		A10000122C59000100000012 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = F10000122C59000100000012 /* AppIcon.icns */; };
 		A100000B2C5900010000000B /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000B2C5900010000000B /* AppKit.framework */; };
 		A100000C2C5900010000000C /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000C2C5900010000000C /* EventKit.framework */; };
 		A100000D2C5900010000000D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000D2C5900010000000D /* Carbon.framework */; };
@@ -38,6 +39,7 @@
 		F10000092C59000100000009 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
 		F100000A2C5900010000000A /* StompOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StompOverlayView.swift; sourceTree = "<group>"; };
 		F10000102C59000100000010 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		F10000122C59000100000012 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		F100000F2C5900010000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F100000B2C5900010000000B /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		F100000C2C5900010000000C /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
@@ -60,6 +62,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10000002C59000100000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000122C59000100000012 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXGroup section */
 		G10000002C59000100000000 = {
@@ -85,6 +98,7 @@
 				F10000092C59000100000009 /* OverlayWindow.swift */,
 				F100000A2C5900010000000A /* StompOverlayView.swift */,
 				F10000102C59000100000010 /* LaunchAtLoginManager.swift */,
+				F10000122C59000100000012 /* AppIcon.icns */,
 				F100000F2C5900010000000F /* Info.plist */,
 			);
 			path = LizzieKaiju;
@@ -119,6 +133,7 @@
 			buildPhases = (
 				S10000002C59000100000000 /* Sources */,
 				C10000002C59000100000000 /* Frameworks */,
+				R10000002C59000100000000 /* Resources */,
 			);
 			buildRules = (
 			);
