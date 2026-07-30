@@ -3,6 +3,7 @@ import AVFoundation
 final class RainAudioEngine {
     private let audioEngine = AVAudioEngine()
     private let playerNode = AVAudioPlayerNode()
+    private let thunderPlayerNode = AVAudioPlayerNode()
     private var audioBuffer: AVAudioPCMBuffer?
     
     private(set) var volume: Float = 0.5
@@ -16,12 +17,14 @@ final class RainAudioEngine {
     private func setupAudioEngine() {
         let mainMixer = audioEngine.mainMixerNode
         audioEngine.attach(playerNode)
+        audioEngine.attach(thunderPlayerNode)
         
         let format = mainMixer.outputFormat(forBus: 0)
         let sampleRate = Float(format.sampleRate > 0 ? format.sampleRate : 44100.0)
         let channelCount = format.channelCount > 0 ? format.channelCount : 2
         
         audioEngine.connect(playerNode, to: mainMixer, format: format)
+        audioEngine.connect(thunderPlayerNode, to: mainMixer, format: format)
         
         // Generate continuous organic rain sound buffer (8 seconds seamless loop)
         let frameCount = AVAudioFrameCount(sampleRate * 8.0)
@@ -135,6 +138,38 @@ final class RainAudioEngine {
                 timer.invalidate()
                 self?.stop()
             }
+        }
+    }
+    
+    func triggerThunderRumble() {
+        guard isPlaying else { return }
+        let format = audioEngine.mainMixerNode.outputFormat(forBus: 0)
+        let sampleRate = Float(format.sampleRate > 0 ? format.sampleRate : 44100.0)
+        let duration: Float = 2.5
+        let frameCount = AVAudioFrameCount(sampleRate * duration)
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else { return }
+        buffer.frameLength = frameCount
+        guard let channels = buffer.floatChannelData else { return }
+        
+        var b0: Float = 0, b1: Float = 0, b2: Float = 0
+        for frame in 0..<Int(frameCount) {
+            let t = Float(frame) / (sampleRate * duration)
+            let envelope = sin(t * Float.pi) * exp(-t * 1.5)
+            let white = Float.random(in: -1.0...1.0)
+            
+            b0 = 0.98 * b0 + white * 0.02
+            b1 = 0.98 * b1 + b0 * 0.02
+            b2 = 0.98 * b2 + b1 * 0.02
+            
+            let sample = b2 * envelope * 0.85
+            for ch in 0..<Int(format.channelCount) {
+                channels[ch][frame] = max(-1.0, min(1.0, sample * volume))
+            }
+        }
+        
+        thunderPlayerNode.scheduleBuffer(buffer, completionHandler: nil)
+        if !thunderPlayerNode.isPlaying {
+            thunderPlayerNode.play()
         }
     }
 }

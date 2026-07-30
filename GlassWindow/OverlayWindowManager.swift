@@ -7,6 +7,11 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
     
     private(set) var isActive: Bool = false
     private(set) var rainDensity: RainDensity = .moderate
+    var isThunderstormEnabled: Bool = false {
+        didSet {
+            containerView?.isThunderstormEnabled = isThunderstormEnabled
+        }
+    }
     
     init(audioEngine: RainAudioEngine) {
         self.audioEngine = audioEngine
@@ -31,6 +36,8 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
         overlay.delegate = self
         
         let container = RainContainerView(frame: NSRect(origin: .zero, size: screenFrame.size), density: rainDensity)
+        container.audioEngine = audioEngine
+        container.isThunderstormEnabled = isThunderstormEnabled
         overlay.contentView = container
         
         overlay.alphaValue = 0.0

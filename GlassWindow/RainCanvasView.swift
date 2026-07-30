@@ -8,6 +8,11 @@ final class RainCanvasView: NSView {
     private let wipeRadius: CGFloat = 55.0
     private var trackingArea: NSTrackingArea?
     private var mouseMonitor: Any?
+    private var lightningAlpha: CGFloat = 0.0
+    
+    func triggerLightningFlash() {
+        lightningAlpha = 0.8
+    }
     
     override var isFlipped: Bool { false } // AppKit bottom-left standard
     
@@ -103,6 +108,13 @@ final class RainCanvasView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext, let engine = physicsEngine else { return }
         
         ctx.saveGState()
+        
+        // 0. Render Lightning Flash
+        if lightningAlpha > 0 {
+            ctx.setFillColor(NSColor.white.withAlphaComponent(lightningAlpha * 0.75).cgColor)
+            ctx.fill(dirtyRect)
+            lightningAlpha = max(0, lightningAlpha - 0.05)
+        }
         
         // 1. Render streaks left by sliding drops
         for streak in engine.streaks {

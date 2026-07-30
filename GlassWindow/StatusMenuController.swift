@@ -77,9 +77,11 @@ final class StatusMenuController: NSObject {
             volumeMenuItems[vol] = item
             volumeMenu.addItem(item)
         }
-        let volumeSubmenuItem = NSMenuItem(title: "Ambient Audio Volume", action: nil, keyEquivalent: "")
-        volumeSubmenuItem.submenu = volumeMenu
-        menu.addItem(volumeSubmenuItem)
+        // Thunderstorm Mode Toggle
+        let thunderstormItem = NSMenuItem(title: "Thunderstorm Mode (Lightning & Thunder)", action: #selector(toggleThunderstorm(_:)), keyEquivalent: "t")
+        thunderstormItem.target = self
+        thunderstormItem.state = overlayWindowManager.isThunderstormEnabled ? .on : .off
+        menu.addItem(thunderstormItem)
         
         menu.addItem(NSMenuItem.separator())
         
@@ -109,6 +111,12 @@ final class StatusMenuController: NSObject {
         for (v, item) in volumeMenuItems {
             item.state = (abs(v - vol) < 0.05) ? .on : .off
         }
+    }
+    
+    @objc private func toggleThunderstorm(_ sender: NSMenuItem) {
+        let newState = !overlayWindowManager.isThunderstormEnabled
+        overlayWindowManager.isThunderstormEnabled = newState
+        sender.state = newState ? .on : .off
     }
     
     @objc private func quitApp() {
