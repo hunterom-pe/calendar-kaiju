@@ -1,7 +1,7 @@
 import AppKit
 
-/// Main animation view handling Kaiju walking physics, building destruction,
-/// atomic breath particle effects, random spawn positions, and character rendering.
+/// Main animation view handling Kaiju walking physics, atomic breath particle effects,
+/// random spawn positions, and character rendering.
 final class StompOverlayView: NSView {
     
     enum StompMode {
@@ -20,15 +20,6 @@ final class StompOverlayView: NSView {
         case greetingPause
         case resumingHello
         case walkingMeeting
-    }
-    
-    // Building structure for destructible arcade skyscrapers
-    private struct Building {
-        var x: CGFloat
-        var width: CGFloat
-        var height: CGFloat
-        var collapseLevel: Int // 0: Intact, 1..3: Crumbling, 4: Rubble
-        var color: NSColor
     }
     
     // Fire / Atomic Breath Particle
@@ -52,7 +43,6 @@ final class StompOverlayView: NSView {
     private var stepFrameToggle: Bool = false
     private var currentMode: StompMode = .sayHi
     
-    private var buildings: [Building] = []
     private var particles: [FireParticle] = []
     
     private var displayTimer: Timer?
@@ -123,9 +113,6 @@ final class StompOverlayView: NSView {
         speechBubble.isHidden = true
         particles.removeAll()
         
-        // Generate Arcade Buildings along the path
-        generateBuildings(screenWidth: screenWidth)
-        
         switch mode {
         case .sayHi:
             currentState = .walkingHello
@@ -153,29 +140,7 @@ final class StompOverlayView: NSView {
         currentState = .idle
         speechBubble.isHidden = true
         particles.removeAll()
-        buildings.removeAll()
         needsDisplay = true
-    }
-    
-    private func generateBuildings(screenWidth: CGFloat) {
-        buildings.removeAll()
-        let buildingColors: [NSColor] = [
-            NSColor(red: 0.35, green: 0.38, blue: 0.45, alpha: 1.0),
-            NSColor(red: 0.50, green: 0.42, blue: 0.38, alpha: 1.0),
-            NSColor(red: 0.28, green: 0.32, blue: 0.40, alpha: 1.0),
-            NSColor(red: 0.42, green: 0.45, blue: 0.50, alpha: 1.0)
-        ]
-        
-        let buildingCount = 5
-        let spacing = (screenWidth - 200) / CGFloat(buildingCount)
-        
-        for i in 0..<buildingCount {
-            let bx = 120 + CGFloat(i) * spacing + CGFloat.random(in: -20...20)
-            let bw = CGFloat.random(in: 45...65)
-            let bh = CGFloat.random(in: 60...95)
-            let color = buildingColors.randomElement()!
-            buildings.append(Building(x: bx, width: bw, height: bh, collapseLevel: 0, color: color))
-        }
     }
     
     // MARK: - Physics & Animation Step Loop
@@ -206,7 +171,6 @@ final class StompOverlayView: NSView {
                 }
             }
             animateFootsteps()
-            checkBuildingDestruction()
             
         case .greetingPause:
             updateSpeechBubblePosition()
@@ -226,7 +190,6 @@ final class StompOverlayView: NSView {
             }
             animateFootsteps()
             updateSpeechBubblePosition()
-            checkBuildingDestruction()
             
         case .walkingMeeting:
             if walkDirection == .leftToRight {
@@ -242,38 +205,10 @@ final class StompOverlayView: NSView {
             }
             animateFootsteps()
             updateSpeechBubblePosition()
-            checkBuildingDestruction()
         }
         
         updateParticles()
         needsDisplay = true
-    }
-    
-    private func checkBuildingDestruction() {
-        let lizzieFootCenterX = lizzieX + spriteSize.width / 2.0
-        for i in 0..<buildings.count {
-            let b = buildings[i]
-            if b.collapseLevel < 4 {
-                if lizzieFootCenterX >= b.x && lizzieFootCenterX <= (b.x + b.width) {
-                    buildings[i].collapseLevel += 1
-                    screenShakeOffset = 3.5
-                    
-                    // Spawn building rubble dust particles
-                    for _ in 0..<4 {
-                        let px = b.x + CGFloat.random(in: 0...b.width)
-                        let py = lizzieBaseY + CGFloat.random(in: 0...20)
-                        let particleColor = NSColor(white: 0.85, alpha: 0.9)
-                        particles.append(FireParticle(
-                            x: px, y: py,
-                            vx: CGFloat.random(in: -2.0...2.0),
-                            vy: CGFloat.random(in: 1.0...3.0),
-                            life: 1.0,
-                            color: particleColor
-                        ))
-                    }
-                }
-            }
-        }
     }
     
     private func emitAtomicBreathParticles() {
@@ -376,12 +311,7 @@ final class StompOverlayView: NSView {
         context.saveGState()
         context.translateBy(x: 0, y: screenShakeOffset)
         
-        // 1. Draw Buildings
-        for b in buildings {
-            drawBuilding(context: context, b: b)
-        }
-        
-        // 2. Draw Kaiju Sprite
+        // 1. Draw Kaiju Sprite
         let isFlipped = (walkDirection == .rightToLeft)
         let currentFrame: LizzieSpriteRenderer.FrameType
         if currentState == .greetingPause {
@@ -401,51 +331,12 @@ final class StompOverlayView: NSView {
         let drawRect = CGRect(x: lizzieX, y: drawY, width: spriteSize.width, height: spriteSize.height)
         sprite.draw(in: drawRect)
         
-        // 3. Draw Fire / Dust Particles
+        // 2. Draw Fire Particles
         for p in particles {
             context.setFillColor(p.color.withAlphaComponent(p.life).cgColor)
             context.fill(CGRect(x: p.x, y: p.y, width: 6.0 * p.life, height: 6.0 * p.life))
         }
         
         context.restoreGState()
-    }
-    
-    private func drawBuilding(context: CGContext, b: Building) {
-        let drawY = lizzieBaseY
-        var currentHeight = b.height
-        
-        if b.collapseLevel == 1 {
-            currentHeight *= 0.75
-        } else if b.collapseLevel == 2 {
-            currentHeight *= 0.50
-        } else if b.collapseLevel == 3 {
-            currentHeight *= 0.25
-        } else if b.collapseLevel >= 4 {
-            currentHeight = 12.0 // Flattened Rubble
-        }
-        
-        let bRect = CGRect(x: b.x, y: drawY, width: b.width, height: currentHeight)
-        
-        // Building main fill & black pixel border
-        NSColor.black.setFill()
-        context.fill(bRect.insetBy(dx: -2, dy: -2))
-        b.color.setFill()
-        context.fill(bRect)
-        
-        // Draw Retro Windows if intact/partially standing
-        if b.collapseLevel < 4 && currentHeight > 25 {
-            NSColor(white: 0.95, alpha: 0.85).setFill()
-            let rows = Int(currentHeight / 16)
-            let cols = Int(b.width / 14)
-            for r in 0..<rows {
-                for c in 0..<cols {
-                    let wx = b.x + 6 + CGFloat(c) * 12
-                    let wy = drawY + 8 + CGFloat(r) * 14
-                    if wy < (drawY + currentHeight - 6) {
-                        context.fill(CGRect(x: wx, y: wy, width: 6, height: 8))
-                    }
-                }
-            }
-        }
     }
 }
