@@ -57,6 +57,10 @@ final class RainContainerView: NSView {
         physicsEngine.setRainDensity(density)
     }
     
+    func setWindSpeed(_ windSpeed: WindSpeed) {
+        physicsEngine.windSpeed = windSpeed
+    }
+    
     var audioEngine: RainAudioEngine?
     var isThunderstormEnabled: Bool = false
     private var nextThunderTime: Date = Date().addingTimeInterval(5.0)

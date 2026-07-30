@@ -38,6 +38,7 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
         let container = RainContainerView(frame: NSRect(origin: .zero, size: screenFrame.size), density: rainDensity)
         container.audioEngine = audioEngine
         container.isThunderstormEnabled = isThunderstormEnabled
+        container.setWindSpeed(windSpeed)
         overlay.contentView = container
         
         overlay.alphaValue = 0.0
@@ -93,5 +94,12 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
     func setRainDensity(_ density: RainDensity) {
         self.rainDensity = density
         containerView?.setRainDensity(density)
+    }
+    
+    private(set) var windSpeed: WindSpeed = .calm
+    
+    func setWindSpeed(_ windSpeed: WindSpeed) {
+        self.windSpeed = windSpeed
+        containerView?.setWindSpeed(windSpeed)
     }
 }

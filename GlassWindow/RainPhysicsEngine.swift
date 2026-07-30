@@ -23,6 +23,7 @@ final class RainPhysicsEngine {
     
     var bounds: CGRect = .zero
     var density: RainDensity = .moderate
+    var windSpeed: WindSpeed = .calm
     
     init(bounds: CGRect, density: RainDensity) {
         self.bounds = bounds
@@ -89,7 +90,8 @@ final class RainPhysicsEngine {
             let gravity: CGFloat = -100.0 * (mass / 20.0)
             drops[i].velocityY = max(-480.0, drops[i].velocityY + gravity * CGFloat(dtClamped))
             
-            let dx = CGFloat.random(in: -0.4...0.4)
+            let windDx = windSpeed.windX * CGFloat(dtClamped)
+            let dx = CGFloat.random(in: -0.4...0.4) + windDx
             let dy = drops[i].velocityY * CGFloat(dtClamped)
             drops[i].position.x += dx
             drops[i].position.y += dy

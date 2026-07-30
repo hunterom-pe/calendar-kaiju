@@ -7,6 +7,7 @@ final class StatusMenuController: NSObject {
     
     private var toggleMenuItem: NSMenuItem!
     private var densityMenuItems: [RainDensity: NSMenuItem] = [:]
+    private var windMenuItems: [WindSpeed: NSMenuItem] = [:]
     private var volumeMenuItems: [Float: NSMenuItem] = [:]
     
     init(overlayWindowManager: OverlayWindowManager, audioEngine: RainAudioEngine) {
@@ -70,6 +71,22 @@ final class StatusMenuController: NSObject {
         densitySubmenuItem.submenu = densityMenu
         menu.addItem(densitySubmenuItem)
         
+        // Wind Speed Submenu
+        let windMenu = NSMenu()
+        for wind in WindSpeed.allCases {
+            let item = NSMenuItem(title: wind.displayName, action: #selector(selectWind(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = wind
+            if wind == overlayWindowManager.windSpeed {
+                item.state = .on
+            }
+            windMenuItems[wind] = item
+            windMenu.addItem(item)
+        }
+        let windSubmenuItem = NSMenuItem(title: "Wind Velocity", action: nil, keyEquivalent: "")
+        windSubmenuItem.submenu = windMenu
+        menu.addItem(windSubmenuItem)
+        
         // Audio Volume Submenu
         let volumeMenu = NSMenu()
         let volumes: [(String, Float)] = [("Mute", 0.0), ("25%", 0.25), ("50%", 0.50), ("75%", 0.75), ("100%", 1.0)]
@@ -112,6 +129,14 @@ final class StatusMenuController: NSObject {
         overlayWindowManager.setRainDensity(density)
         for (d, item) in densityMenuItems {
             item.state = (d == density) ? .on : .off
+        }
+    }
+    
+    @objc private func selectWind(_ sender: NSMenuItem) {
+        guard let wind = sender.representedObject as? WindSpeed else { return }
+        overlayWindowManager.setWindSpeed(wind)
+        for (w, item) in windMenuItems {
+            item.state = (w == wind) ? .on : .off
         }
     }
     
