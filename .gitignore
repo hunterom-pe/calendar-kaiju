@@ -1,5 +1,5 @@
-# Build products
+.DS_Store
 build/
 DerivedData/
-*.xcuserdata
-.DS_Store
+*.xcworkspace
+*.xcuserdatad

@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>GlassWindow</string>
+	<string>LizzieKaiju</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.glasswindow.app</string>
+	<string>com.lizzie.kaiju</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>GlassWindow</string>
+	<string>LizzieKaiju</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -19,11 +19,13 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>13.0</string>
-	<key>CFBundleIconFile</key>
-	<string>AppIcon</string>
+	<string>12.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Lizzie needs calendar access to stomp across your screen before your upcoming meetings!</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Lizzie needs calendar access to stomp across your screen before your upcoming meetings!</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 </dict>

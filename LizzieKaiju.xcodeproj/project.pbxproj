@@ -1,0 +1,299 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000012C59000100000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012C59000100000001 /* main.swift */; };
+		A10000022C59000100000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000022C59000100000002 /* AppDelegate.swift */; };
+		A10000032C59000100000003 /* StatusMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000032C59000100000003 /* StatusMenuController.swift */; };
+		A10000042C59000100000004 /* CalendarMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000042C59000100000004 /* CalendarMonitor.swift */; };
+		A10000052C59000100000005 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000052C59000100000005 /* GlobalHotkeyManager.swift */; };
+		A10000062C59000100000006 /* LizzieSpriteRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000062C59000100000006 /* LizzieSpriteRenderer.swift */; };
+		A10000072C59000100000007 /* AudioSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000072C59000100000007 /* AudioSynthesizer.swift */; };
+		A10000082C59000100000008 /* SpeechBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000082C59000100000008 /* SpeechBubbleView.swift */; };
+		A10000092C59000100000009 /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000092C59000100000009 /* OverlayWindow.swift */; };
+		A100000A2C5900010000000A /* StompOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000A2C5900010000000A /* StompOverlayView.swift */; };
+		A100000B2C5900010000000B /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000B2C5900010000000B /* AppKit.framework */; };
+		A100000C2C5900010000000C /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000C2C5900010000000C /* EventKit.framework */; };
+		A100000D2C5900010000000D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000D2C5900010000000D /* Carbon.framework */; };
+		A100000E2C5900010000000E /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F100000E2C5900010000000E /* AVFoundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F10000002C59000100000000 /* LizzieKaiju.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LizzieKaiju.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000012C59000100000001 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		F10000022C59000100000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F10000032C59000100000003 /* StatusMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenuController.swift; sourceTree = "<group>"; };
+		F10000042C59000100000004 /* CalendarMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonitor.swift; sourceTree = "<group>"; };
+		F10000052C59000100000005 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
+		F10000062C59000100000006 /* LizzieSpriteRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LizzieSpriteRenderer.swift; sourceTree = "<group>"; };
+		F10000072C59000100000007 /* AudioSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSynthesizer.swift; sourceTree = "<group>"; };
+		F10000082C59000100000008 /* SpeechBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechBubbleView.swift; sourceTree = "<group>"; };
+		F10000092C59000100000009 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
+		F100000A2C5900010000000A /* StompOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StompOverlayView.swift; sourceTree = "<group>"; };
+		F100000F2C5900010000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F100000B2C5900010000000B /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		F100000C2C5900010000000C /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
+		F100000D2C5900010000000D /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		F100000E2C5900010000000E /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000002C59000100000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000B2C5900010000000B /* AppKit.framework in Frameworks */,
+				A100000C2C5900010000000C /* EventKit.framework in Frameworks */,
+				A100000D2C5900010000000D /* Carbon.framework in Frameworks */,
+				A100000E2C5900010000000E /* AVFoundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000002C59000100000000 = {
+			isa = PBXGroup;
+			children = (
+				G10000012C59000100000001 /* LizzieKaiju */,
+				G10000022C59000100000002 /* Frameworks */,
+				G10000032C59000100000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000012C59000100000001 /* LizzieKaiju */ = {
+			isa = PBXGroup;
+			children = (
+				F10000012C59000100000001 /* main.swift */,
+				F10000022C59000100000002 /* AppDelegate.swift */,
+				F10000032C59000100000003 /* StatusMenuController.swift */,
+				F10000042C59000100000004 /* CalendarMonitor.swift */,
+				F10000052C59000100000005 /* GlobalHotkeyManager.swift */,
+				F10000062C59000100000006 /* LizzieSpriteRenderer.swift */,
+				F10000072C59000100000007 /* AudioSynthesizer.swift */,
+				F10000082C59000100000008 /* SpeechBubbleView.swift */,
+				F10000092C59000100000009 /* OverlayWindow.swift */,
+				F100000A2C5900010000000A /* StompOverlayView.swift */,
+				F100000F2C5900010000000F /* Info.plist */,
+			);
+			path = LizzieKaiju;
+			sourceTree = "<group>";
+		};
+		G10000022C59000100000002 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F100000B2C5900010000000B /* AppKit.framework */,
+				F100000C2C5900010000000C /* EventKit.framework */,
+				F100000D2C5900010000000D /* Carbon.framework */,
+				F100000E2C5900010000000E /* AVFoundation.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		G10000032C59000100000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000002C59000100000000 /* LizzieKaiju.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T10000002C59000100000000 /* LizzieKaiju */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000002C59000100000000 /* Build configuration list for PBXNativeTarget "LizzieKaiju" */;
+			buildPhases = (
+				S10000002C59000100000000 /* Sources */,
+				C10000002C59000100000000 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LizzieKaiju;
+			productName = LizzieKaiju;
+			productReference = F10000002C59000100000000 /* LizzieKaiju.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P10000002C59000100000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					T10000002C59000100000000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = B10000012C59000100000001 /* Build configuration list for PBXProject "LizzieKaiju" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G10000002C59000100000000;
+			productRefGroup = G10000032C59000100000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T10000002C59000100000000 /* LizzieKaiju */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000002C59000100000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000012C59000100000001 /* main.swift in Sources */,
+				A10000022C59000100000002 /* AppDelegate.swift in Sources */,
+				A10000032C59000100000003 /* StatusMenuController.swift in Sources */,
+				A10000042C59000100000004 /* CalendarMonitor.swift in Sources */,
+				A10000052C59000100000005 /* GlobalHotkeyManager.swift in Sources */,
+				A10000062C59000100000006 /* LizzieSpriteRenderer.swift in Sources */,
+				A10000072C59000100000007 /* AudioSynthesizer.swift in Sources */,
+				A10000082C59000100000008 /* SpeechBubbleView.swift in Sources */,
+				A10000092C59000100000009 /* OverlayWindow.swift in Sources */,
+				A100000A2C5900010000000A /* StompOverlayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D10000002C59000100000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LizzieKaiju/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lizzie.kaiju;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D10000012C59000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LizzieKaiju/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lizzie.kaiju;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D10000022C59000100000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D10000032C59000100000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000002C59000100000000 /* Build configuration list for PBXNativeTarget "LizzieKaiju" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000002C59000100000000 /* Debug */,
+				D10000012C59000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000012C59000100000001 /* Build configuration list for PBXProject "LizzieKaiju" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000022C59000100000002 /* Debug */,
+				D10000032C59000100000003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P10000002C59000100000000 /* Project object */;
+}
