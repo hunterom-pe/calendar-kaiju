@@ -104,6 +104,18 @@ final class StatusMenuController: NSObject {
         moodSubmenuItem.submenu = moodMenu
         menu.addItem(moodSubmenuItem)
         
+        // Glass Stencils Submenu
+        let stencilMenu = NSMenu()
+        for stencil in StencilType.allCases {
+            let item = NSMenuItem(title: stencil.displayName, action: #selector(selectStencil(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = stencil
+            stencilMenu.addItem(item)
+        }
+        let stencilSubmenuItem = NSMenuItem(title: "Glass Drawing Stencils", action: nil, keyEquivalent: "")
+        stencilSubmenuItem.submenu = stencilMenu
+        menu.addItem(stencilSubmenuItem)
+        
         // Audio Volume Submenu
         let volumeMenu = NSMenu()
         let volumes: [(String, Float)] = [("Mute", 0.0), ("25%", 0.25), ("50%", 0.50), ("75%", 0.75), ("100%", 1.0)]
@@ -163,6 +175,11 @@ final class StatusMenuController: NSObject {
         for (m, item) in moodMenuItems {
             item.state = (m == mood) ? .on : .off
         }
+    }
+    
+    @objc private func selectStencil(_ sender: NSMenuItem) {
+        guard let stencil = sender.representedObject as? StencilType else { return }
+        overlayWindowManager.drawStencil(stencil)
     }
     
     @objc private func selectVolume(_ sender: NSMenuItem) {

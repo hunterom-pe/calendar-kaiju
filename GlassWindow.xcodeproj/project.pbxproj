@@ -21,6 +21,7 @@
 		1A00000C2C10000000000001 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */; };
 		1A0000202C10000000000001 /* WindSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000202C10000000000000 /* WindSpeed.swift */; };
 		1A0000212C10000000000001 /* MoodTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000212C10000000000000 /* MoodTint.swift */; };
+		1A0000222C10000000000001 /* StencilType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000222C10000000000000 /* StencilType.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
 		1A0000202C10000000000000 /* WindSpeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindSpeed.swift; sourceTree = "<group>"; };
 		1A0000212C10000000000000 /* MoodTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodTint.swift; sourceTree = "<group>"; };
+		1A0000222C10000000000000 /* StencilType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StencilType.swift; sourceTree = "<group>"; };
 		1A00000D2C10000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -78,6 +80,7 @@
 				1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */,
 				1A0000202C10000000000000 /* WindSpeed.swift */,
 				1A0000212C10000000000000 /* MoodTint.swift */,
+				1A0000222C10000000000000 /* StencilType.swift */,
 				1A00000D2C10000000000000 /* Info.plist */,
 			);
 			path = GlassWindow;
@@ -162,6 +165,7 @@
 				1A00000C2C10000000000001 /* GlobalHotkeyManager.swift in Sources */,
 				1A0000202C10000000000001 /* WindSpeed.swift in Sources */,
 				1A0000212C10000000000001 /* MoodTint.swift in Sources */,
+				1A0000222C10000000000001 /* StencilType.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

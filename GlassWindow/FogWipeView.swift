@@ -100,6 +100,67 @@ final class FogWipeView: NSView {
         updateMaskLayer()
     }
     
+    func drawStencil(_ stencil: StencilType) {
+        guard let ctx = maskContext else { return }
+        let centerX = CGFloat(maskWidth) / 2.0
+        let centerY = CGFloat(maskHeight) / 2.0
+        
+        ctx.saveGState()
+        ctx.setFillColor(gray: 0.0, alpha: 1.0)
+        ctx.setStrokeColor(gray: 0.0, alpha: 1.0)
+        ctx.setLineWidth(22.0 / scaleFactor)
+        ctx.setLineCap(.round)
+        
+        switch stencil {
+        case .heart:
+            let path = CGMutablePath()
+            let s: CGFloat = 80.0 / scaleFactor
+            path.move(to: CGPoint(x: centerX, y: centerY - s * 0.8))
+            path.addCurve(to: CGPoint(x: centerX - s * 1.4, y: centerY + s * 0.5),
+                           control1: CGPoint(x: centerX - s * 0.7, y: centerY - s * 1.5),
+                           control2: CGPoint(x: centerX - s * 1.4, y: centerY - s * 0.3))
+            path.addCurve(to: CGPoint(x: centerX, y: centerY + s * 1.8),
+                           control1: CGPoint(x: centerX - s * 1.4, y: centerY + s * 1.2),
+                           control2: CGPoint(x: centerX - s * 0.4, y: centerY + s * 1.6))
+            path.addCurve(to: CGPoint(x: centerX + s * 1.4, y: centerY + s * 0.5),
+                           control1: CGPoint(x: centerX + s * 0.4, y: centerY + s * 1.6),
+                           control2: CGPoint(x: centerX + s * 1.4, y: centerY + s * 1.2))
+            path.addCurve(to: CGPoint(x: centerX, y: centerY - s * 0.8),
+                           control1: CGPoint(x: centerX + s * 1.4, y: centerY - s * 0.3),
+                           control2: CGPoint(x: centerX + s * 0.7, y: centerY - s * 1.5))
+            ctx.addPath(path)
+            ctx.strokePath()
+            
+        case .smiley:
+            let r: CGFloat = 85.0 / scaleFactor
+            ctx.strokeEllipse(in: CGRect(x: centerX - r, y: centerY - r, width: r * 2, height: r * 2))
+            let eyeR: CGFloat = 9.0 / scaleFactor
+            ctx.fillEllipse(in: CGRect(x: centerX - r * 0.4 - eyeR, y: centerY + r * 0.25 - eyeR, width: eyeR * 2, height: eyeR * 2))
+            ctx.fillEllipse(in: CGRect(x: centerX + r * 0.4 - eyeR, y: centerY + r * 0.25 - eyeR, width: eyeR * 2, height: eyeR * 2))
+            let smilePath = CGMutablePath()
+            smilePath.addArc(center: CGPoint(x: centerX, y: centerY + r * 0.05), radius: r * 0.55, startAngle: CGFloat.pi * 1.15, endAngle: CGFloat.pi * 1.85, clockwise: false)
+            ctx.addPath(smilePath)
+            ctx.strokePath()
+            
+        case .coffee:
+            let w: CGFloat = 100.0 / scaleFactor
+            let h: CGFloat = 115.0 / scaleFactor
+            ctx.stroke(CGRect(x: centerX - w / 2, y: centerY - h / 2, width: w, height: h))
+            ctx.strokeEllipse(in: CGRect(x: centerX + w / 2 - 5.0, y: centerY - 20.0, width: 40.0 / scaleFactor, height: 50.0 / scaleFactor))
+            for offset in [-22.0, 0.0, 22.0] {
+                let steam = CGMutablePath()
+                let sx = centerX + offset / scaleFactor
+                steam.move(to: CGPoint(x: sx, y: centerY + h / 2 + 10.0))
+                steam.addQuadCurve(to: CGPoint(x: sx, y: centerY + h / 2 + 45.0), control: CGPoint(x: sx + 12.0, y: centerY + h / 2 + 25.0))
+                ctx.addPath(steam)
+                ctx.strokePath()
+            }
+        }
+        
+        ctx.restoreGState()
+        updateMaskLayer()
+    }
+    
     func wipeVerticalBand(x: CGFloat, width: CGFloat) {
         guard let ctx = maskContext else { return }
         let scaledX = x / scaleFactor

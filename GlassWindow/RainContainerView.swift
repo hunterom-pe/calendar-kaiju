@@ -65,6 +65,11 @@ final class RainContainerView: NSView {
         fogWipeView.moodTint = moodTint
     }
     
+    func drawStencil(_ stencil: StencilType) {
+        fogWipeView.drawStencil(stencil)
+        physicsEngine.wipeDroplets(at: CGPoint(x: bounds.width / 2, y: bounds.height / 2), radius: 180.0)
+    }
+    
     var audioEngine: RainAudioEngine?
     var isThunderstormEnabled: Bool = false
     private var nextThunderTime: Date = Date().addingTimeInterval(5.0)

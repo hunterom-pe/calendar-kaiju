@@ -110,4 +110,8 @@ final class OverlayWindowManager: NSObject, NSWindowDelegate, OverlayWindowManag
         self.moodTint = moodTint
         containerView?.setMoodTint(moodTint)
     }
+    
+    func drawStencil(_ stencil: StencilType) {
+        containerView?.drawStencil(stencil)
+    }
 }
