@@ -22,6 +22,7 @@
 		1A0000202C10000000000001 /* WindSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000202C10000000000000 /* WindSpeed.swift */; };
 		1A0000212C10000000000001 /* MoodTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000212C10000000000000 /* MoodTint.swift */; };
 		1A0000222C10000000000001 /* StencilType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000222C10000000000000 /* StencilType.swift */; };
+		1A0000302C10000000000001 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000302C10000000000000 /* AppIcon.icns */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 		1A0000202C10000000000000 /* WindSpeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindSpeed.swift; sourceTree = "<group>"; };
 		1A0000212C10000000000000 /* MoodTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodTint.swift; sourceTree = "<group>"; };
 		1A0000222C10000000000000 /* StencilType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StencilType.swift; sourceTree = "<group>"; };
+		1A0000302C10000000000000 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		1A00000D2C10000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -53,6 +55,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A0000312C10000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000302C10000000000001 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXGroup section */
 		1A00000F2C10000000000000 = {
@@ -81,6 +94,7 @@
 				1A0000202C10000000000000 /* WindSpeed.swift */,
 				1A0000212C10000000000000 /* MoodTint.swift */,
 				1A0000222C10000000000000 /* StencilType.swift */,
+				1A0000302C10000000000000 /* AppIcon.icns */,
 				1A00000D2C10000000000000 /* Info.plist */,
 			);
 			path = GlassWindow;
@@ -103,6 +117,7 @@
 			buildPhases = (
 				1A0000132C10000000000000 /* Sources */,
 				1A00000E2C10000000000000 /* Frameworks */,
+				1A0000312C10000000000000 /* Resources */,
 			);
 			buildRules = (
 			);
