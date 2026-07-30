@@ -1,0 +1,117 @@
+import AppKit
+
+final class StatusMenuController: NSObject {
+    private let statusItem: NSStatusItem
+    private unowned let overlayWindowManager: OverlayWindowManager
+    private unowned let audioEngine: RainAudioEngine
+    
+    private var toggleMenuItem: NSMenuItem!
+    private var densityMenuItems: [RainDensity: NSMenuItem] = [:]
+    private var volumeMenuItems: [Float: NSMenuItem] = [:]
+    
+    init(overlayWindowManager: OverlayWindowManager, audioEngine: RainAudioEngine) {
+        self.overlayWindowManager = overlayWindowManager
+        self.audioEngine = audioEngine
+        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        
+        super.init()
+        
+        setupStatusItem()
+        setupMenu()
+    }
+    
+    private func setupStatusItem() {
+        if let button = statusItem.button {
+            if let image = NSImage(systemSymbolName: "cloud.rain.fill", accessibilityDescription: "Glass Window Rain") {
+                button.image = image
+            }
+            button.title = " 🌧️"
+            button.toolTip = "Glass Window - Interactive Rain Screensaver (Cmd+Opt+R)"
+        }
+    }
+    
+    private func setupMenu() {
+        let menu = NSMenu()
+        
+        // App Header
+        let headerItem = NSMenuItem(title: "Glass Window Rain", action: nil, keyEquivalent: "")
+        headerItem.isEnabled = false
+        menu.addItem(headerItem)
+        
+        menu.addItem(NSMenuItem.separator())
+        
+        // Toggle Rain Mode
+        toggleMenuItem = NSMenuItem(title: "Toggle Rainy Window", action: #selector(toggleOverlay), keyEquivalent: "r")
+        toggleMenuItem.keyEquivalentModifierMask = [.command, .option]
+        toggleMenuItem.target = self
+        menu.addItem(toggleMenuItem)
+        
+        menu.addItem(NSMenuItem.separator())
+        
+        // Rain Density Submenu
+        let densityMenu = NSMenu()
+        for density in RainDensity.allCases {
+            let item = NSMenuItem(title: density.displayName, action: #selector(selectDensity(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = density
+            if density == overlayWindowManager.rainDensity {
+                item.state = .on
+            }
+            densityMenuItems[density] = item
+            densityMenu.addItem(item)
+        }
+        let densitySubmenuItem = NSMenuItem(title: "Rain Density", action: nil, keyEquivalent: "")
+        densitySubmenuItem.submenu = densityMenu
+        menu.addItem(densitySubmenuItem)
+        
+        // Audio Volume Submenu
+        let volumeMenu = NSMenu()
+        let volumes: [(String, Float)] = [("Mute", 0.0), ("25%", 0.25), ("50%", 0.50), ("75%", 0.75), ("100%", 1.0)]
+        for (label, vol) in volumes {
+            let item = NSMenuItem(title: label, action: #selector(selectVolume(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = vol
+            if abs(audioEngine.volume - vol) < 0.05 {
+                item.state = .on
+            }
+            volumeMenuItems[vol] = item
+            volumeMenu.addItem(item)
+        }
+        let volumeSubmenuItem = NSMenuItem(title: "Ambient Audio Volume", action: nil, keyEquivalent: "")
+        volumeSubmenuItem.submenu = volumeMenu
+        menu.addItem(volumeSubmenuItem)
+        
+        menu.addItem(NSMenuItem.separator())
+        
+        // Quit Item
+        let quitItem = NSMenuItem(title: "Quit Glass Window", action: #selector(quitApp), keyEquivalent: "q")
+        quitItem.target = self
+        menu.addItem(quitItem)
+        
+        statusItem.menu = menu
+    }
+    
+    @objc private func toggleOverlay() {
+        overlayWindowManager.toggleOverlay()
+    }
+    
+    @objc private func selectDensity(_ sender: NSMenuItem) {
+        guard let density = sender.representedObject as? RainDensity else { return }
+        overlayWindowManager.setRainDensity(density)
+        for (d, item) in densityMenuItems {
+            item.state = (d == density) ? .on : .off
+        }
+    }
+    
+    @objc private func selectVolume(_ sender: NSMenuItem) {
+        guard let vol = sender.representedObject as? Float else { return }
+        audioEngine.setVolume(vol)
+        for (v, item) in volumeMenuItems {
+            item.state = (abs(v - vol) < 0.05) ? .on : .off
+        }
+    }
+    
+    @objc private func quitApp() {
+        NSApp.terminate(nil)
+    }
+}

@@ -1,0 +1,5 @@
+# Build products
+build/
+DerivedData/
+*.xcuserdata
+.DS_Store

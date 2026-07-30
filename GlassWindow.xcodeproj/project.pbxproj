@@ -1,0 +1,261 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A0000012C10000000000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000012C10000000000000 /* main.swift */; };
+		1A0000022C10000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000022C10000000000000 /* AppDelegate.swift */; };
+		1A0000032C10000000000001 /* StatusMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000032C10000000000000 /* StatusMenuController.swift */; };
+		1A0000042C10000000000001 /* RainDensity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000042C10000000000000 /* RainDensity.swift */; };
+		1A0000052C10000000000001 /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000052C10000000000000 /* OverlayWindow.swift */; };
+		1A0000062C10000000000001 /* OverlayWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000062C10000000000000 /* OverlayWindowManager.swift */; };
+		1A0000072C10000000000001 /* FogWipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000072C10000000000000 /* FogWipeView.swift */; };
+		1A0000082C10000000000001 /* RainPhysicsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000082C10000000000000 /* RainPhysicsEngine.swift */; };
+		1A0000092C10000000000001 /* RainCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000092C10000000000000 /* RainCanvasView.swift */; };
+		1A00000A2C10000000000001 /* RainContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000A2C10000000000000 /* RainContainerView.swift */; };
+		1A00000B2C10000000000001 /* RainAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000B2C10000000000000 /* RainAudioEngine.swift */; };
+		1A00000C2C10000000000001 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1A0000002C10000000000000 /* GlassWindow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassWindow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000012C10000000000000 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		1A0000022C10000000000000 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1A0000032C10000000000000 /* StatusMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenuController.swift; sourceTree = "<group>"; };
+		1A0000042C10000000000000 /* RainDensity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainDensity.swift; sourceTree = "<group>"; };
+		1A0000052C10000000000000 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
+		1A0000062C10000000000000 /* OverlayWindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowManager.swift; sourceTree = "<group>"; };
+		1A0000072C10000000000000 /* FogWipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FogWipeView.swift; sourceTree = "<group>"; };
+		1A0000082C10000000000000 /* RainPhysicsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainPhysicsEngine.swift; sourceTree = "<group>"; };
+		1A0000092C10000000000000 /* RainCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainCanvasView.swift; sourceTree = "<group>"; };
+		1A00000A2C10000000000000 /* RainContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainContainerView.swift; sourceTree = "<group>"; };
+		1A00000B2C10000000000000 /* RainAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainAudioEngine.swift; sourceTree = "<group>"; };
+		1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
+		1A00000D2C10000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A00000E2C10000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A00000F2C10000000000000 = {
+			isa = PBXGroup;
+			children = (
+				1A0000102C10000000000000 /* GlassWindow */,
+				1A0000112C10000000000000 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1A0000102C10000000000000 /* GlassWindow */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000012C10000000000000 /* main.swift */,
+				1A0000022C10000000000000 /* AppDelegate.swift */,
+				1A0000032C10000000000000 /* StatusMenuController.swift */,
+				1A0000042C10000000000000 /* RainDensity.swift */,
+				1A0000052C10000000000000 /* OverlayWindow.swift */,
+				1A0000062C10000000000000 /* OverlayWindowManager.swift */,
+				1A0000072C10000000000000 /* FogWipeView.swift */,
+				1A0000082C10000000000000 /* RainPhysicsEngine.swift */,
+				1A0000092C10000000000000 /* RainCanvasView.swift */,
+				1A00000A2C10000000000000 /* RainContainerView.swift */,
+				1A00000B2C10000000000000 /* RainAudioEngine.swift */,
+				1A00000C2C10000000000000 /* GlobalHotkeyManager.swift */,
+				1A00000D2C10000000000000 /* Info.plist */,
+			);
+			path = GlassWindow;
+			sourceTree = "<group>";
+		};
+		1A0000112C10000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000002C10000000000000 /* GlassWindow.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A0000122C10000000000000 /* GlassWindow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000152C10000000000000 /* Build configuration list for PBXNativeTarget "GlassWindow" */;
+			buildPhases = (
+				1A0000132C10000000000000 /* Sources */,
+				1A00000E2C10000000000000 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassWindow;
+			productName = GlassWindow;
+			productReference = 1A0000002C10000000000000 /* GlassWindow.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A0000142C10000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					1A0000122C10000000000000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 1A0000182C10000000000000 /* Build configuration list for PBXProject "GlassWindow" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1A00000F2C10000000000000;
+			productRefGroup = 1A0000112C10000000000000 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A0000122C10000000000000 /* GlassWindow */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A0000132C10000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000012C10000000000001 /* main.swift in Sources */,
+				1A0000022C10000000000001 /* AppDelegate.swift in Sources */,
+				1A0000032C10000000000001 /* StatusMenuController.swift in Sources */,
+				1A0000042C10000000000001 /* RainDensity.swift in Sources */,
+				1A0000052C10000000000001 /* OverlayWindow.swift in Sources */,
+				1A0000062C10000000000001 /* OverlayWindowManager.swift in Sources */,
+				1A0000072C10000000000001 /* FogWipeView.swift in Sources */,
+				1A0000082C10000000000001 /* RainPhysicsEngine.swift in Sources */,
+				1A0000092C10000000000001 /* RainCanvasView.swift in Sources */,
+				1A00000A2C10000000000001 /* RainContainerView.swift in Sources */,
+				1A00000B2C10000000000001 /* RainAudioEngine.swift in Sources */,
+				1A00000C2C10000000000001 /* GlobalHotkeyManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A0000162C10000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = GlassWindow/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glasswindow.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1A0000172C10000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = GlassWindow/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glasswindow.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1A0000192C10000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1A00001A2C10000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A0000152C10000000000000 /* Build configuration list for PBXNativeTarget "GlassWindow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000162C10000000000000 /* Debug */,
+				1A0000172C10000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000182C10000000000000 /* Build configuration list for PBXProject "GlassWindow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000192C10000000000000 /* Debug */,
+				1A00001A2C10000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1A0000142C10000000000000 /* Project object */;
+}

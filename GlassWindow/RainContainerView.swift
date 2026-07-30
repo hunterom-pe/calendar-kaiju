@@ -1,0 +1,74 @@
+import AppKit
+
+final class RainContainerView: NSView {
+    private let fogWipeView: FogWipeView
+    private let canvasView: RainCanvasView
+    private let physicsEngine: RainPhysicsEngine
+    
+    private var displayTimer: Timer?
+    private var lastFrameTime: Date?
+    
+    init(frame frameRect: NSRect, density: RainDensity) {
+        self.physicsEngine = RainPhysicsEngine(bounds: frameRect, density: density)
+        self.fogWipeView = FogWipeView(frame: frameRect)
+        self.canvasView = RainCanvasView(frame: frameRect)
+        
+        super.init(frame: frameRect)
+        
+        self.autoresizingMask = [.width, .height]
+        
+        fogWipeView.frame = self.bounds
+        fogWipeView.autoresizingMask = [.width, .height]
+        
+        canvasView.frame = self.bounds
+        canvasView.autoresizingMask = [.width, .height]
+        canvasView.physicsEngine = physicsEngine
+        canvasView.fogWipeView = fogWipeView
+        
+        addSubview(fogWipeView)
+        addSubview(canvasView)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        fogWipeView.frame = NSRect(origin: .zero, size: newSize)
+        canvasView.frame = NSRect(origin: .zero, size: newSize)
+        physicsEngine.bounds = NSRect(origin: .zero, size: newSize)
+    }
+    
+    func start() {
+        stop()
+        lastFrameTime = Date()
+        displayTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
+            self?.renderTick()
+        }
+    }
+    
+    func stop() {
+        displayTimer?.invalidate()
+        displayTimer = nil
+    }
+    
+    func setRainDensity(_ density: RainDensity) {
+        physicsEngine.setRainDensity(density)
+    }
+    
+    private func renderTick() {
+        let now = Date()
+        let dt = now.timeIntervalSince(lastFrameTime ?? now)
+        lastFrameTime = now
+        
+        // 1. Update Physics Engine
+        physicsEngine.update(dt: dt)
+        
+        // 2. Regenerate Fog Mask gradually (2-3 minutes cycle)
+        fogWipeView.regenerateFog(dt: dt)
+        
+        // 3. Render frame
+        canvasView.needsDisplay = true
+    }
+}
