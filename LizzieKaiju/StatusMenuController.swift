@@ -23,7 +23,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             let iconImage = LizzieSpriteRenderer.render(frame: .menuIcon, targetSize: NSSize(width: 18, height: 18))
             iconImage.isTemplate = true
             button.image = iconImage
-            button.toolTip = "Lizzie the 8-Bit Kaiju"
+            button.toolTip = "Calendar Kaiju"
         }
         
         statusItem.menu = menu
@@ -35,7 +35,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         
         // 1. Summon Lizzie (Say Hi)
         let sayHiItem = NSMenuItem(
-            title: "Summon Lizzie (Say Hi)",
+            title: "Summon Kaiju (Say Hi)",
             action: #selector(sayHiClicked),
             keyEquivalent: "l"
         )
@@ -54,9 +54,28 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         
         menu.addItem(NSMenuItem.separator())
         
-        // 3. Lead Time Submenu
-        let leadTimeSubmenu = NSMenu(title: "Configure Lead Time")
+        // 3. Select Kaiju Character Submenu
+        let characterSubmenu = NSMenu(title: "Select Kaiju Character")
+        let currentRawChar = UserDefaults.standard.string(forKey: "LizzieSelectedCharacter") ?? LizzieSpriteRenderer.CharacterType.lizzie.rawValue
         
+        for charType in LizzieSpriteRenderer.CharacterType.allCases {
+            let item = NSMenuItem(
+                title: charType.rawValue,
+                action: #selector(characterSelected(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.representedObject = charType.rawValue
+            item.state = (charType.rawValue == currentRawChar) ? .on : .off
+            characterSubmenu.addItem(item)
+        }
+        
+        let characterParentItem = NSMenuItem(title: "Kaiju Character", action: nil, keyEquivalent: "")
+        characterParentItem.submenu = characterSubmenu
+        menu.addItem(characterParentItem)
+        
+        // 4. Lead Time Submenu
+        let leadTimeSubmenu = NSMenu(title: "Configure Lead Time")
         let currentLeadTime = CalendarMonitor.shared.leadTimeMinutes
         
         let leadTimes = [2, 5, 10]
@@ -78,9 +97,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         
         menu.addItem(NSMenuItem.separator())
         
-        // 4. Quit
+        // 5. Quit
         let quitItem = NSMenuItem(
-            title: "Quit Lizzie",
+            title: "Quit Calendar Kaiju",
             action: #selector(quitClicked),
             keyEquivalent: "q"
         )
@@ -98,10 +117,17 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         onTestMeetingAlert?()
     }
     
+    @objc private func characterSelected(_ sender: NSMenuItem) {
+        if let charRaw = sender.representedObject as? String {
+            UserDefaults.standard.set(charRaw, forKey: "LizzieSelectedCharacter")
+            setupMenu()
+        }
+    }
+    
     @objc private func leadTimeSelected(_ sender: NSMenuItem) {
         let selectedMinutes = sender.tag
         CalendarMonitor.shared.leadTimeMinutes = selectedMinutes
-        setupMenu() // Refresh menu checkmarks
+        setupMenu()
     }
     
     @objc private func quitClicked() {
@@ -109,6 +135,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
     
     func menuWillOpen(_ menu: NSMenu) {
-        setupMenu() // Ensure lead time checkmarks are up to date
+        setupMenu()
     }
 }

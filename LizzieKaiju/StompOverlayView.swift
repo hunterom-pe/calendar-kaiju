@@ -1,7 +1,7 @@
 import AppKit
 
-/// Main animation view handling Lizzie's walking physics, screen-shake, speech bubble,
-/// random spawn direction (Left vs Right), random vertical Y position, and retro 8-bit sound.
+/// Main animation view handling Kaiju walking physics, building destruction,
+/// atomic breath particle effects, random spawn positions, and character rendering.
 final class StompOverlayView: NSView {
     
     enum StompMode {
@@ -22,8 +22,28 @@ final class StompOverlayView: NSView {
         case walkingMeeting
     }
     
+    // Building structure for destructible arcade skyscrapers
+    private struct Building {
+        var x: CGFloat
+        var width: CGFloat
+        var height: CGFloat
+        var collapseLevel: Int // 0: Intact, 1..3: Crumbling, 4: Rubble
+        var color: NSColor
+    }
+    
+    // Fire / Atomic Breath Particle
+    private struct FireParticle {
+        var x: CGFloat
+        var y: CGFloat
+        var vx: CGFloat
+        var vy: CGFloat
+        var life: CGFloat
+        var color: NSColor
+    }
+    
     private var currentState: AnimationState = .idle
     private var walkDirection: Direction = .leftToRight
+    private var selectedCharacter: LizzieSpriteRenderer.CharacterType = .lizzie
     
     // Animation properties
     private var lizzieX: CGFloat = -120
@@ -32,23 +52,16 @@ final class StompOverlayView: NSView {
     private var stepFrameToggle: Bool = false
     private var currentMode: StompMode = .sayHi
     
+    private var buildings: [Building] = []
+    private var particles: [FireParticle] = []
+    
     private var displayTimer: Timer?
     private var pauseTimer: Timer?
     private var screenShakeOffset: CGFloat = 0
     
     // UI Elements
     private let speechBubble = SpeechBubbleView()
-    private let spriteSize = NSSize(width: 140, height: 140)
-    
-    // Sprites for Right-facing walk
-    private lazy var spriteWalk1Right = LizzieSpriteRenderer.render(frame: .walk1, targetSize: spriteSize, flipHorizontally: false)
-    private lazy var spriteWalk2Right = LizzieSpriteRenderer.render(frame: .walk2, targetSize: spriteSize, flipHorizontally: false)
-    private lazy var spriteRoarRight  = LizzieSpriteRenderer.render(frame: .roar, targetSize: spriteSize, flipHorizontally: false)
-    
-    // Sprites for Left-facing walk
-    private lazy var spriteWalk1Left  = LizzieSpriteRenderer.render(frame: .walk1, targetSize: spriteSize, flipHorizontally: true)
-    private lazy var spriteWalk2Left  = LizzieSpriteRenderer.render(frame: .walk2, targetSize: spriteSize, flipHorizontally: true)
-    private lazy var spriteRoarLeft   = LizzieSpriteRenderer.render(frame: .roar, targetSize: spriteSize, flipHorizontally: true)
+    private let spriteSize = NSSize(width: 120, height: 120)
     
     private let greetings = [
         "RAWR! Just saying hi!",
@@ -85,8 +98,11 @@ final class StompOverlayView: NSView {
     func startStomp(mode: StompMode) {
         stopStomp()
         
+        // Read character preference from UserDefaults
+        let rawChar = UserDefaults.standard.string(forKey: "LizzieSelectedCharacter") ?? ""
+        selectedCharacter = LizzieSpriteRenderer.CharacterType(rawValue: rawChar) ?? .lizzie
+        
         currentMode = mode
-        // Pick random spawn direction: coming from Left or coming from Right
         walkDirection = Bool.random() ? .leftToRight : .rightToLeft
         
         let screenWidth = bounds.width > 0 ? bounds.width : 1440
@@ -98,7 +114,6 @@ final class StompOverlayView: NSView {
             lizzieX = screenWidth + 20
         }
         
-        // Randomize vertical Y spawn position (top, middle, bottom, etc.)
         let minY: CGFloat = 60.0
         let maxY: CGFloat = max(minY + 20, screenHeight - spriteSize.height - 80.0)
         lizzieBaseY = CGFloat.random(in: minY...maxY)
@@ -106,6 +121,10 @@ final class StompOverlayView: NSView {
         lizzieYOffset = 0
         stepFrameToggle = false
         speechBubble.isHidden = true
+        particles.removeAll()
+        
+        // Generate Arcade Buildings along the path
+        generateBuildings(screenWidth: screenWidth)
         
         switch mode {
         case .sayHi:
@@ -133,14 +152,37 @@ final class StompOverlayView: NSView {
         pauseTimer = nil
         currentState = .idle
         speechBubble.isHidden = true
+        particles.removeAll()
+        buildings.removeAll()
         needsDisplay = true
+    }
+    
+    private func generateBuildings(screenWidth: CGFloat) {
+        buildings.removeAll()
+        let buildingColors: [NSColor] = [
+            NSColor(red: 0.35, green: 0.38, blue: 0.45, alpha: 1.0),
+            NSColor(red: 0.50, green: 0.42, blue: 0.38, alpha: 1.0),
+            NSColor(red: 0.28, green: 0.32, blue: 0.40, alpha: 1.0),
+            NSColor(red: 0.42, green: 0.45, blue: 0.50, alpha: 1.0)
+        ]
+        
+        let buildingCount = 5
+        let spacing = (screenWidth - 200) / CGFloat(buildingCount)
+        
+        for i in 0..<buildingCount {
+            let bx = 120 + CGFloat(i) * spacing + CGFloat.random(in: -20...20)
+            let bw = CGFloat.random(in: 45...65)
+            let bh = CGFloat.random(in: 60...95)
+            let color = buildingColors.randomElement()!
+            buildings.append(Building(x: bx, width: bw, height: bh, collapseLevel: 0, color: color))
+        }
     }
     
     // MARK: - Physics & Animation Step Loop
     
     private func updateAnimation() {
         let screenWidth = bounds.width
-        let walkSpeed: CGFloat = 2.8 // pixels per frame at 60fps
+        let walkSpeed: CGFloat = 2.8
         let centerX = (screenWidth - spriteSize.width) / 2.0
         
         switch currentState {
@@ -164,10 +206,11 @@ final class StompOverlayView: NSView {
                 }
             }
             animateFootsteps()
+            checkBuildingDestruction()
             
         case .greetingPause:
-            // Pausing at center screen showing roar & bubble
             updateSpeechBubblePosition()
+            emitAtomicBreathParticles()
             
         case .resumingHello:
             if walkDirection == .leftToRight {
@@ -183,6 +226,7 @@ final class StompOverlayView: NSView {
             }
             animateFootsteps()
             updateSpeechBubblePosition()
+            checkBuildingDestruction()
             
         case .walkingMeeting:
             if walkDirection == .leftToRight {
@@ -198,9 +242,73 @@ final class StompOverlayView: NSView {
             }
             animateFootsteps()
             updateSpeechBubblePosition()
+            checkBuildingDestruction()
         }
         
+        updateParticles()
         needsDisplay = true
+    }
+    
+    private func checkBuildingDestruction() {
+        let lizzieFootCenterX = lizzieX + spriteSize.width / 2.0
+        for i in 0..<buildings.count {
+            let b = buildings[i]
+            if b.collapseLevel < 4 {
+                if lizzieFootCenterX >= b.x && lizzieFootCenterX <= (b.x + b.width) {
+                    buildings[i].collapseLevel += 1
+                    screenShakeOffset = 3.5
+                    
+                    // Spawn building rubble dust particles
+                    for _ in 0..<4 {
+                        let px = b.x + CGFloat.random(in: 0...b.width)
+                        let py = lizzieBaseY + CGFloat.random(in: 0...20)
+                        let particleColor = NSColor(white: 0.85, alpha: 0.9)
+                        particles.append(FireParticle(
+                            x: px, y: py,
+                            vx: CGFloat.random(in: -2.0...2.0),
+                            vy: CGFloat.random(in: 1.0...3.0),
+                            life: 1.0,
+                            color: particleColor
+                        ))
+                    }
+                }
+            }
+        }
+    }
+    
+    private func emitAtomicBreathParticles() {
+        // Emit 8-bit atomic breath plasma fire particles from mouth
+        let mouthX = (walkDirection == .leftToRight) ? (lizzieX + spriteSize.width - 25) : (lizzieX + 25)
+        let mouthY = lizzieBaseY + spriteSize.height - 35
+        
+        let fireColors: [NSColor] = [
+            NSColor(red: 1.00, green: 0.30, blue: 0.10, alpha: 1.0),
+            NSColor(red: 1.00, green: 0.80, blue: 0.00, alpha: 1.0),
+            NSColor(red: 0.00, green: 0.90, blue: 1.00, alpha: 1.0)
+        ]
+        
+        let dirMultiplier: CGFloat = (walkDirection == .leftToRight) ? 1.0 : -1.0
+        for _ in 0..<3 {
+            particles.append(FireParticle(
+                x: mouthX,
+                y: mouthY,
+                vx: (dirMultiplier * CGFloat.random(in: 3.5...7.0)),
+                vy: CGFloat.random(in: -1.5...1.5),
+                life: 1.0,
+                color: fireColors.randomElement()!
+            ))
+        }
+    }
+    
+    private func updateParticles() {
+        for i in (0..<particles.count).reversed() {
+            particles[i].x += particles[i].vx
+            particles[i].y += particles[i].vy
+            particles[i].life -= 0.04
+            if particles[i].life <= 0 {
+                particles.remove(at: i)
+            }
+        }
     }
     
     private func animateFootsteps() {
@@ -210,8 +318,6 @@ final class StompOverlayView: NSView {
         
         if isRightFoot != stepFrameToggle {
             stepFrameToggle = isRightFoot
-            
-            // 2-pixel vertical screen-shake offset on footfall (silent footfalls - walking sound removed)
             screenShakeOffset = 2.0
             lizzieYOffset = 3.0
         } else {
@@ -228,10 +334,8 @@ final class StompOverlayView: NSView {
         updateSpeechBubblePosition()
         speechBubble.isHidden = false
         
-        // Play 8-bit synth roar sound!
         AudioSynthesizer.shared.playRoar()
         
-        // Pause for 2.5 seconds at center
         pauseTimer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: false) { [weak self] _ in
             guard let self = self else { return }
             self.speechBubble.isHidden = true
@@ -245,11 +349,9 @@ final class StompOverlayView: NSView {
         let bubbleSize = speechBubble.frame.size
         let bubbleX = lizzieX + (spriteSize.width - bubbleSize.width) / 2.0
         
-        // Position bubble above Lizzie's head relative to random lizzieBaseY
         var bubbleY = lizzieBaseY + spriteSize.height + 4.0
         let screenHeight = bounds.height > 0 ? bounds.height : 900
         
-        // If near top of screen, display bubble directly under Lizzie
         if bubbleY + bubbleSize.height > screenHeight - 10 {
             bubbleY = max(10, lizzieBaseY - bubbleSize.height - 4.0)
         }
@@ -263,7 +365,7 @@ final class StompOverlayView: NSView {
         )
     }
     
-    // MARK: - Drawing & Screen Shake
+    // MARK: - Drawing
     
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
@@ -272,31 +374,78 @@ final class StompOverlayView: NSView {
         guard let context = NSGraphicsContext.current?.cgContext else { return }
         
         context.saveGState()
-        
-        // Apply vertical screen shake offset
         context.translateBy(x: 0, y: screenShakeOffset)
         
-        // Select sprite frame based on direction and animation state
-        let currentSprite: NSImage
-        if walkDirection == .leftToRight {
-            if currentState == .greetingPause {
-                currentSprite = spriteRoarRight
-            } else {
-                currentSprite = stepFrameToggle ? spriteWalk1Right : spriteWalk2Right
-            }
-        } else {
-            if currentState == .greetingPause {
-                currentSprite = spriteRoarLeft
-            } else {
-                currentSprite = stepFrameToggle ? spriteWalk1Left : spriteWalk2Left
-            }
+        // 1. Draw Buildings
+        for b in buildings {
+            drawBuilding(context: context, b: b)
         }
+        
+        // 2. Draw Kaiju Sprite
+        let isFlipped = (walkDirection == .rightToLeft)
+        let currentFrame: LizzieSpriteRenderer.FrameType
+        if currentState == .greetingPause {
+            currentFrame = .roar
+        } else {
+            currentFrame = stepFrameToggle ? .walk1 : .walk2
+        }
+        
+        let sprite = LizzieSpriteRenderer.render(
+            character: selectedCharacter,
+            frame: currentFrame,
+            targetSize: spriteSize,
+            flipHorizontally: isFlipped
+        )
         
         let drawY: CGFloat = lizzieBaseY + lizzieYOffset
         let drawRect = CGRect(x: lizzieX, y: drawY, width: spriteSize.width, height: spriteSize.height)
+        sprite.draw(in: drawRect)
         
-        currentSprite.draw(in: drawRect)
+        // 3. Draw Fire / Dust Particles
+        for p in particles {
+            context.setFillColor(p.color.withAlphaComponent(p.life).cgColor)
+            context.fill(CGRect(x: p.x, y: p.y, width: 6.0 * p.life, height: 6.0 * p.life))
+        }
         
         context.restoreGState()
+    }
+    
+    private func drawBuilding(context: CGContext, b: Building) {
+        let drawY = lizzieBaseY
+        var currentHeight = b.height
+        
+        if b.collapseLevel == 1 {
+            currentHeight *= 0.75
+        } else if b.collapseLevel == 2 {
+            currentHeight *= 0.50
+        } else if b.collapseLevel == 3 {
+            currentHeight *= 0.25
+        } else if b.collapseLevel >= 4 {
+            currentHeight = 12.0 // Flattened Rubble
+        }
+        
+        let bRect = CGRect(x: b.x, y: drawY, width: b.width, height: currentHeight)
+        
+        // Building main fill & black pixel border
+        NSColor.black.setFill()
+        context.fill(bRect.insetBy(dx: -2, dy: -2))
+        b.color.setFill()
+        context.fill(bRect)
+        
+        // Draw Retro Windows if intact/partially standing
+        if b.collapseLevel < 4 && currentHeight > 25 {
+            NSColor(white: 0.95, alpha: 0.85).setFill()
+            let rows = Int(currentHeight / 16)
+            let cols = Int(b.width / 14)
+            for r in 0..<rows {
+                for c in 0..<cols {
+                    let wx = b.x + 6 + CGFloat(c) * 12
+                    let wy = drawY + 8 + CGFloat(r) * 14
+                    if wy < (drawY + currentHeight - 6) {
+                        context.fill(CGRect(x: wx, y: wy, width: 6, height: 8))
+                    }
+                }
+            }
+        }
     }
 }

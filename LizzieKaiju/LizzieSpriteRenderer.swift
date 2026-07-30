@@ -1,9 +1,14 @@
 import AppKit
 
-/// Procedurally renders authentic 8-bit Arcade Rampage Lizzie pixel art.
-/// Built directly with AppKit coordinate system (X: 0..31 left to right, Y: 0..31 bottom to top)
-/// to ensure perfect proportions without Y-inversion distortion.
+/// Procedurally renders 8-bit arcade Kaiju sprites (Lizzie, George, Ralph, Mecha-Lizzie).
 final class LizzieSpriteRenderer {
+    
+    enum CharacterType: String, CaseIterable {
+        case lizzie = "Lizzie (Lizard)"
+        case george = "George (Gorilla)"
+        case ralph = "Ralph (Werewolf)"
+        case mechaLizzie = "Mecha-Lizzie (Robot)"
+    }
     
     enum FrameType {
         case walk1
@@ -13,17 +18,34 @@ final class LizzieSpriteRenderer {
         case menuIcon
     }
     
-    // Rampage Lizzie Palette:
-    private static let bodyGreen   = NSColor(red: 0.13, green: 0.70, blue: 0.30, alpha: 1.0) // #21B24C Rampage Green
-    private static let darkGreen   = NSColor(red: 0.05, green: 0.38, blue: 0.15, alpha: 1.0) // #0D6126 Shadow/Outline
-    private static let limeGreen   = NSColor(red: 0.40, green: 0.92, blue: 0.48, alpha: 1.0) // #66EB7A Highlight
-    private static let bellyYellow = NSColor(red: 1.00, green: 0.93, blue: 0.40, alpha: 1.0) // #FFED66 Belly Plate
-    private static let spineYellow = NSColor(red: 1.00, green: 0.84, blue: 0.00, alpha: 1.0) // #FFD700 Yellow Spines
-    private static let eyeRed      = NSColor(red: 1.00, green: 0.10, blue: 0.25, alpha: 1.0) // #FF1A40 Red Eye/Mouth
-    private static let whiteClaw   = NSColor.white
+    // Palettes:
+    // Lizzie (Green Lizard)
+    private static let lizzieGreen  = NSColor(red: 0.13, green: 0.70, blue: 0.30, alpha: 1.0)
+    private static let lizzieDark   = NSColor(red: 0.05, green: 0.38, blue: 0.15, alpha: 1.0)
+    private static let lizzieLime   = NSColor(red: 0.40, green: 0.92, blue: 0.48, alpha: 1.0)
+    private static let lizzieSpine  = NSColor(red: 1.00, green: 0.84, blue: 0.00, alpha: 1.0)
     
-    /// Renders an NSImage for Arcade Rampage Lizzie at target size.
+    // George (Brown Gorilla)
+    private static let georgeBrown  = NSColor(red: 0.45, green: 0.28, blue: 0.15, alpha: 1.0)
+    private static let georgeDark   = NSColor(red: 0.25, green: 0.14, blue: 0.07, alpha: 1.0)
+    private static let georgeChest  = NSColor(red: 0.70, green: 0.52, blue: 0.38, alpha: 1.0)
+    
+    // Ralph (Grey Werewolf)
+    private static let ralphGrey    = NSColor(red: 0.50, green: 0.52, blue: 0.55, alpha: 1.0)
+    private static let ralphDark    = NSColor(red: 0.25, green: 0.27, blue: 0.30, alpha: 1.0)
+    private static let ralphLight   = NSColor(red: 0.75, green: 0.78, blue: 0.82, alpha: 1.0)
+    
+    // Mecha-Lizzie (Silver/Neon Robot)
+    private static let mechaSilver  = NSColor(red: 0.72, green: 0.75, blue: 0.80, alpha: 1.0)
+    private static let mechaDark    = NSColor(red: 0.30, green: 0.33, blue: 0.38, alpha: 1.0)
+    private static let mechaNeon    = NSColor(red: 0.00, green: 0.85, blue: 1.00, alpha: 1.0)
+    
+    private static let eyeRed       = NSColor(red: 1.00, green: 0.10, blue: 0.25, alpha: 1.0)
+    private static let whiteClaw    = NSColor.white
+    
+    /// Renders an NSImage for a specific character, frame, and target size.
     static func render(
+        character: CharacterType = .lizzie,
         frame: FrameType,
         targetSize: NSSize = NSSize(width: 128, height: 128),
         flipHorizontally: Bool = false
@@ -52,7 +74,6 @@ final class LizzieSpriteRenderer {
         let cellW = targetSize.width / gridSize
         let cellH = targetSize.height / gridSize
         
-        // Helper to draw a pixel cell at 32x32 grid coordinates (x: 0..31 left->right, y: 0..31 bottom->top)
         func pixel(_ x: Int, _ y: Int, _ color: NSColor) {
             guard x >= 0 && x < 32 && y >= 0 && y < 32 else { return }
             color.setFill()
@@ -73,23 +94,52 @@ final class LizzieSpriteRenderer {
             }
         }
         
+        let mainColor: NSColor
+        let darkColor: NSColor
+        let accentColor: NSColor
+        let spineColor: NSColor
+        
+        switch character {
+        case .lizzie:
+            mainColor = lizzieGreen
+            darkColor = lizzieDark
+            accentColor = lizzieLime
+            spineColor = lizzieSpine
+        case .george:
+            mainColor = georgeBrown
+            darkColor = georgeDark
+            accentColor = georgeChest
+            spineColor = georgeDark
+        case .ralph:
+            mainColor = ralphGrey
+            darkColor = ralphDark
+            accentColor = ralphLight
+            spineColor = ralphDark
+        case .mechaLizzie:
+            mainColor = mechaSilver
+            darkColor = mechaDark
+            accentColor = mechaNeon
+            spineColor = mechaNeon
+        }
+        
         // -------------------------------------------------------------
-        // DRAW ARCADE RAMPAGE LIZZIE
+        // DRAW PROCEDURAL KAIJU SPRITE
         // -------------------------------------------------------------
         
-        // 1. TAIL (Curves behind on left)
-        fillRect(x: 0, y: 3, w: 3, h: 3, darkGreen)
-        fillRect(x: 1, y: 4, w: 3, h: 2, bodyGreen)
-        fillRect(x: 3, y: 4, w: 4, h: 4, bodyGreen)
-        fillRect(x: 6, y: 5, w: 4, h: 5, bodyGreen)
+        // 1. TAIL / BACK EXTENSION
+        if character == .lizzie || character == .mechaLizzie {
+            fillRect(x: 0, y: 3, w: 3, h: 3, darkColor)
+            fillRect(x: 1, y: 4, w: 3, h: 2, mainColor)
+            fillRect(x: 3, y: 4, w: 4, h: 4, mainColor)
+            fillRect(x: 6, y: 5, w: 4, h: 5, mainColor)
+            // Spines along tail
+            pixel(1, 6, spineColor)
+            pixel(3, 8, spineColor)
+            pixel(5, 9, spineColor)
+            pixel(7, 10, spineColor)
+        }
         
-        // Yellow spines along tail top
-        pixel(1, 6, spineYellow)
-        pixel(3, 8, spineYellow)
-        pixel(5, 9, spineYellow)
-        pixel(7, 10, spineYellow)
-        
-        // 2. DORSAL SPINES (Yellow jagged spikes along back)
+        // 2. DORSAL SPINES
         let spineCoords = [
             (8, 12), (7, 13), (8, 13),
             (7, 15), (6, 16), (7, 16),
@@ -99,97 +149,77 @@ final class LizzieSpriteRenderer {
             (4, 27), (5, 28)
         ]
         for (sx, sy) in spineCoords {
-            pixel(sx, sy, spineYellow)
+            pixel(sx, sy, spineColor)
         }
         
-        // 3. MAIN BODY TORSO & BACK
-        fillRect(x: 8, y: 7, w: 10, h: 16, bodyGreen)
-        fillRect(x: 6, y: 11, w: 6, h: 12, bodyGreen)
-        fillRect(x: 8, y: 22, w: 11, h: 4, bodyGreen)
+        // 3. MAIN TORSO
+        fillRect(x: 8, y: 7, w: 10, h: 16, mainColor)
+        fillRect(x: 6, y: 11, w: 6, h: 12, mainColor)
+        fillRect(x: 8, y: 22, w: 11, h: 4, mainColor)
         
-        // Dark Green shading along back outline
         for y in 7...25 {
-            pixel(8, y, darkGreen)
+            pixel(8, y, darkColor)
         }
         
-        // Lime highlights along body
-        fillRect(x: 11, y: 12, w: 2, h: 8, limeGreen)
-        
-        // 4. BELLY PLATES (Segmented yellow armor on front chest)
-        fillRect(x: 17, y: 8, w: 4, h: 12, bellyYellow)
-        // Horizontal belly plate lines
+        // Chest / Belly Plate
+        fillRect(x: 17, y: 8, w: 4, h: 12, accentColor)
         for by in [10, 13, 16, 19] {
-            fillRect(x: 17, y: by, w: 4, h: 1, darkGreen)
+            fillRect(x: 17, y: by, w: 4, h: 1, darkColor)
         }
         
-        // 5. LEGS & FEET
+        // 4. LEGS & FEET
         let isWalk1 = (frame == .walk1)
         let isWalk2 = (frame == .walk2)
         
-        // Left Leg
-        let leftLegX = 7
         let leftLegY = isWalk1 ? 1 : 0
-        fillRect(x: leftLegX, y: leftLegY + 2, w: 5, h: 6, bodyGreen)
-        fillRect(x: leftLegX - 1, y: leftLegY, w: 7, h: 2, bodyGreen)
-        // White Claws
-        pixel(leftLegX + 4, leftLegY, whiteClaw)
-        pixel(leftLegX + 5, leftLegY, whiteClaw)
-        pixel(leftLegX + 6, leftLegY, whiteClaw)
+        fillRect(x: 7, y: leftLegY + 2, w: 5, h: 6, mainColor)
+        fillRect(x: 6, y: leftLegY, w: 7, h: 2, mainColor)
+        pixel(11, leftLegY, whiteClaw)
+        pixel(12, leftLegY, whiteClaw)
         
-        // Right Leg
-        let rightLegX = 15
         let rightLegY = isWalk2 ? 1 : 0
-        fillRect(x: rightLegX, y: rightLegY + 2, w: 5, h: 6, bodyGreen)
-        fillRect(x: rightLegX - 1, y: rightLegY, w: 7, h: 2, bodyGreen)
-        // White Claws
-        pixel(rightLegX + 4, rightLegY, whiteClaw)
-        pixel(rightLegX + 5, rightLegY, whiteClaw)
-        pixel(rightLegX + 6, rightLegY, whiteClaw)
+        fillRect(x: 15, y: rightLegY + 2, w: 5, h: 6, mainColor)
+        fillRect(x: 14, y: rightLegY, w: 7, h: 2, mainColor)
+        pixel(19, rightLegY, whiteClaw)
+        pixel(20, rightLegY, whiteClaw)
         
-        // 6. ARMS & CLAWS (Extended forward)
+        // 5. ARMS & CLAWS
         // Lower Arm
-        fillRect(x: 20, y: 13, w: 5, h: 3, bodyGreen)
+        fillRect(x: 20, y: 13, w: 5, h: 3, mainColor)
         pixel(25, 13, whiteClaw)
         pixel(25, 14, whiteClaw)
         pixel(26, 13, whiteClaw)
         
         // Upper Arm
         let upperArmY = (frame == .roar) ? 18 : 16
-        fillRect(x: 21, y: upperArmY, w: 5, h: 3, bodyGreen)
+        fillRect(x: 21, y: upperArmY, w: 5, h: 3, mainColor)
         pixel(26, upperArmY, whiteClaw)
         pixel(26, upperArmY + 1, whiteClaw)
         pixel(27, upperArmY, whiteClaw)
         
-        // 7. HEAD & SNOUT
-        fillRect(x: 10, y: 24, w: 12, h: 7, bodyGreen)
-        fillRect(x: 13, y: 22, w: 11, h: 6, bodyGreen)
-        fillRect(x: 16, y: 21, w: 10, h: 5, bodyGreen)
+        // 6. HEAD & JAW
+        fillRect(x: 10, y: 24, w: 12, h: 7, mainColor)
+        fillRect(x: 13, y: 22, w: 11, h: 6, mainColor)
+        fillRect(x: 16, y: 21, w: 10, h: 5, mainColor)
         
-        // Lime highlight on top of head
-        fillRect(x: 12, y: 29, w: 8, h: 2, limeGreen)
+        fillRect(x: 12, y: 29, w: 8, h: 2, accentColor)
         
-        // Eye (Red with white pupil)
-        fillRect(x: 18, y: 26, w: 3, h: 3, eyeRed)
+        // Eye (Red or Neon Blue for Mecha)
+        let eyeColor = (character == .mechaLizzie) ? mechaNeon : eyeRed
+        fillRect(x: 18, y: 26, w: 3, h: 3, eyeColor)
         pixel(19, 27, whiteClaw)
-        
-        // Nostril
-        pixel(24, 25, darkGreen)
         
         // Mouth & Teeth
         if frame == .roar {
-            // Wide open roar mouth
-            fillRect(x: 21, y: 21, w: 6, h: 4, eyeRed)
-            // Upper teeth
+            fillRect(x: 21, y: 21, w: 6, h: 4, eyeColor)
             pixel(22, 25, whiteClaw)
             pixel(24, 25, whiteClaw)
             pixel(26, 25, whiteClaw)
-            // Lower teeth
             pixel(22, 21, whiteClaw)
             pixel(24, 21, whiteClaw)
             pixel(26, 21, whiteClaw)
         } else {
-            // Closed / smiling jaw with sharp white fangs
-            fillRect(x: 21, y: 22, w: 6, h: 2, darkGreen)
+            fillRect(x: 21, y: 22, w: 6, h: 2, darkColor)
             pixel(22, 22, whiteClaw)
             pixel(24, 22, whiteClaw)
             pixel(26, 22, whiteClaw)
