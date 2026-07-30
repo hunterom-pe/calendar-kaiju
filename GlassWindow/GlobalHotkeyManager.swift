@@ -3,10 +3,12 @@ import AppKit
 final class GlobalHotkeyManager {
     private var globalMonitor: Any?
     private var localMonitor: Any?
-    private let handler: () -> Void
+    private let toggleHandler: () -> Void
+    private let wiperHandler: () -> Void
     
-    init(handler: @escaping () -> Void) {
-        self.handler = handler
+    init(toggleHandler: @escaping () -> Void, wiperHandler: @escaping () -> Void) {
+        self.toggleHandler = toggleHandler
+        self.wiperHandler = wiperHandler
         setupMonitors()
     }
     
@@ -16,15 +18,15 @@ final class GlobalHotkeyManager {
     }
     
     private func setupMonitors() {
-        // Global monitor for when app is running in background
+        // Global monitor for background execution
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
             self?.checkHotkey(event: event)
         }
         
-        // Local monitor for when app is active
+        // Local monitor for active window execution
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             if self?.checkHotkey(event: event) == true {
-                return nil // Consume event
+                return nil // Consume event to prevent macOS error beep sound
             }
             return event
         }
@@ -32,11 +34,15 @@ final class GlobalHotkeyManager {
     
     @discardableResult
     private func checkHotkey(event: NSEvent) -> Bool {
-        // Check Cmd + Option + R (Keycode 15 is 'R')
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        if flags == [.command, .option] && event.keyCode == 15 {
-            handler()
-            return true
+        if flags == [.command, .option] {
+            if event.keyCode == 15 { // Keycode 15 is 'R'
+                toggleHandler()
+                return true
+            } else if event.keyCode == 13 { // Keycode 13 is 'W'
+                wiperHandler()
+                return true
+            }
         }
         return false
     }

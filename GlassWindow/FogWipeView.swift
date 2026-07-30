@@ -82,8 +82,7 @@ final class FogWipeView: NSView {
         guard let ctx = maskContext else { return }
         
         let scaledX = point.x / scaleFactor
-        // Convert AppKit bottom-left coords to context top-left or bottom-left depending on setup
-        let scaledY = point.y / scaleFactor
+        let scaledY = CGFloat(maskHeight) - (point.y / scaleFactor)
         let scaledRadius = radius / scaleFactor
         
         ctx.saveGState()

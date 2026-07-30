@@ -16,10 +16,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Initialize Status Menu in Menu Bar
         statusMenuController = StatusMenuController(overlayWindowManager: overlayWindowManager, audioEngine: rainAudioEngine)
         
-        // Initialize Global Hotkey (Cmd + Option + R)
-        globalHotkeyManager = GlobalHotkeyManager { [weak self] in
-            self?.overlayWindowManager.toggleOverlay()
-        }
+        // Initialize Global Hotkeys (Cmd + Option + R for toggle, Cmd + Option + W for wiper)
+        globalHotkeyManager = GlobalHotkeyManager(
+            toggleHandler: { [weak self] in
+                self?.overlayWindowManager.toggleOverlay()
+            },
+            wiperHandler: { [weak self] in
+                self?.overlayWindowManager.triggerWiperSweep()
+            }
+        )
         
         // Immediately present the full-screen rain overlay on launch so the user sees the effect right away!
         overlayWindowManager.presentOverlay()

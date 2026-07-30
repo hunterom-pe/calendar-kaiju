@@ -67,7 +67,8 @@ final class RainContainerView: NSView {
     
     func drawStencil(_ stencil: StencilType) {
         fogWipeView.drawStencil(stencil)
-        physicsEngine.wipeDroplets(at: CGPoint(x: bounds.width / 2, y: bounds.height / 2), radius: 180.0)
+        physicsEngine.wipeDroplets(at: CGPoint(x: bounds.width / 2, y: bounds.height / 2), radius: 300.0)
+        canvasView.needsDisplay = true
     }
     
     var audioEngine: RainAudioEngine?
